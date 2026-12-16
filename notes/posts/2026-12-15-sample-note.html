@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sample Note</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --code-bg: #f4f4f4;
+      --link: #0055cc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --fg: #e8e8e8;
+        --muted: #999999;
+        --border: #2a2a2a;
+        --code-bg: #1e1e1e;
+        --link: #6ea8fe;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+    }
+
+    time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    article h2, article h3 {
+      margin: 1.75rem 0 0.6rem;
+      line-height: 1.35;
+    }
+
+    article p, article ul, article ol, article blockquote, article pre {
+      margin: 0 0 1.15rem;
+    }
+
+    article a {
+      color: var(--link);
+      text-underline-offset: 3px;
+    }
+
+    article blockquote {
+      padding-left: 1rem;
+      border-left: 3px solid var(--border);
+      color: var(--muted);
+    }
+
+    article code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--code-bg);
+      padding: 0.15em 0.35em;
+      border-radius: 3px;
+    }
+
+    article pre {
+      background: var(--code-bg);
+      padding: 0.9rem 1rem;
+      border-radius: 4px;
+      overflow-x: auto;
+    }
+
+    article pre code {
+      background: none;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../index.html">← Back</a>
+    <article>
+      <header>
+        <h1>Sample Note</h1>
+        <time datetime="2026-12-15">2026-12-15</time>
+      </header>
+      <p>This is a sample test note to verify the layout, typography, and navigation of the unlisted notes section.</p>
+      <h2>Formatting Check</h2>
+      <p>Each note is a standalone HTML page with minimal styling, responsive spacing, and support for light and dark appearance modes.</p>
+      <ul>
+        <li>Clean, readable measure capped at <code>640px</code></li>
+        <li>Monospace dates with tabular numerals</li>
+        <li>No external dependencies or tracking scripts</li>
+      </ul>
+      <blockquote>
+        <p>Simple text, fast loads, and zero clutter.</p>
+      </blockquote>
+      <p>Use the back link above to return to the index and confirm that entries sort newest-first.</p>
+    </article>
+  </main>
+</body>
+</html>

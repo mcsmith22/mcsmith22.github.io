@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Notes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --link: #1a1a1a;
+      --link-hover: #0055cc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --fg: #e8e8e8;
+        --muted: #999999;
+        --border: #2a2a2a;
+        --link: #e8e8e8;
+        --link-hover: #6ea8fe;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 1.75rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    ul.post-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    ul.post-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .post-date {
+      flex: 0 0 auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .post-link {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    .post-link:hover,
+    .post-link:focus-visible {
+      color: var(--link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .status {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 480px) {
+      ul.post-list li {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Notes</h1>
+    <ul id="posts" class="post-list"></ul>
+    <p id="status" class="status" hidden></p>
+  </main>
+
+  <script>
+    (async () => {
+      const listEl = document.getElementById('posts');
+      const statusEl = document.getElementById('status');
+
+      try {
+        const response = await fetch('./posts.json', { cache: 'no-cache' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const posts = await response.json();
+        if (!Array.isArray(posts) || posts.length === 0) {
+          statusEl.textContent = 'No notes yet.';
+          statusEl.hidden = false;
+          return;
+        }
+
+        const sorted = [...posts].sort((a, b) =>
+          String(b.date || '').localeCompare(String(a.date || ''))
+        );
+
+        for (const post of sorted) {
+          const li = document.createElement('li');
+
+          const time = document.createElement('time');
+          time.className = 'post-date';
+          time.dateTime = post.date;
+          time.textContent = post.date;
+
+          const link = document.createElement('a');
+          link.className = 'post-link';
+          link.href = `./posts/${encodeURIComponent(post.slug)}.html`;
+          link.textContent = post.title;
+
+          li.append(time, link);
+          listEl.appendChild(li);
+        }
+      } catch (err) {
+        statusEl.textContent = 'Unable to load notes.';
+        statusEl.hidden = false;
+      }
+    })();
+  </script>
+</body>
+</html>
