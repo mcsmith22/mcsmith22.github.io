@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <title>Christmas Steamed Lobster Dinner</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f6;
+      --fg: #1a1a1a;
+      --muted: #5c5c5c;
+      --border: #e5e5e3;
+      --code-bg: #f1f1ef;
+      --accent: #1d5b3e;
+      --accent-soft: #e9f3ee;
+      --warm: #9a3412;
+      --warm-soft: #fdf0eb;
+      --link: #0055cc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111111;
+        --surface: #191919;
+        --fg: #ededeb;
+        --muted: #a0a09a;
+        --border: #2a2a28;
+        --code-bg: #20201e;
+        --accent: #5ec290;
+        --accent-soft: #142a1f;
+        --warm: #f59e6d;
+        --warm-soft: #2a1a12;
+        --link: #7ab3ff;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 3.75rem;
+    }
+
+    body {
+      margin: 0;
+      padding: 1.5rem 1rem 6rem;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .back {
+      display: inline-block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+    }
+
+    .back:hover,
+    .back:focus-visible {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .wake-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .wake-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    header {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.9rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    time, .mono, .t-badge, .timer-btn, td.clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    nav.jump {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding: 0.6rem 0;
+      margin: 0 -0.25rem 1.25rem;
+      padding-left: 0.25rem;
+      padding-right: 0.25rem;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    nav.jump::-webkit-scrollbar { display: none; }
+
+    nav.jump a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--fg);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    nav.jump a:active {
+      opacity: 0.75;
+    }
+
+    section {
+      margin: 0 0 2rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1rem;
+      font-weight: 650;
+      color: var(--fg);
+    }
+
+    p {
+      margin: 0 0 0.85rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      margin: 0 0 1rem;
+    }
+
+    .callout {
+      background: var(--warm-soft);
+      border: 1px solid color-mix(in srgb, var(--warm) 28%, transparent);
+      border-radius: 12px;
+      padding: 0.8rem 0.95rem;
+      margin: 0 0 1rem;
+      font-size: 0.92rem;
+    }
+
+    .callout strong {
+      color: var(--warm);
+    }
+
+    .menu-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .menu-grid li {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .menu-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding-top: 0.12rem;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0 0 0.75rem;
+      padding: 0;
+    }
+
+    .check-list li {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .check-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .check-list label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.65rem 0.15rem;
+      min-height: 44px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .check-list input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0.15rem 0 0;
+      flex: 0 0 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .check-list input:checked + span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      vertical-align: 1px;
+      margin-left: 0.25rem;
+      white-space: nowrap;
+    }
+
+    .tag.opt {
+      background: var(--code-bg);
+      color: var(--muted);
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      margin: 0 0 0.75rem;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .step-check input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 0.1rem 0 0;
+      flex: 0 0 20px;
+      accent-color: var(--accent);
+    }
+
+    .step-title {
+      font-weight: 650;
+      font-size: 0.98rem;
+      line-height: 1.3;
+    }
+
+    .step-check input:checked ~ .step-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .t-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 6px;
+      background: var(--code-bg);
+      color: var(--fg);
+      margin-right: 0.35rem;
+      vertical-align: 1px;
+    }
+
+    .step-card p {
+      margin: 0 0 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .step-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-card ul {
+      margin: 0.35rem 0 0.45rem;
+      padding-left: 1.2rem;
+      font-size: 0.94rem;
+    }
+
+    .step-card li {
+      margin: 0.25rem 0;
+    }
+
+    .timer-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.55rem;
+    }
+
+    .timer-btn {
+      appearance: none;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .timer-btn:active {
+      opacity: 0.75;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--bg);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.clock {
+      white-space: nowrap;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    .rescue-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      font-size: 0.94rem;
+    }
+
+    .rescue-list li {
+      margin: 0.45rem 0;
+    }
+
+    .reset-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.82rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    #timer-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+      background: var(--fg);
+      color: var(--bg);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    #timer-bar.visible {
+      display: flex;
+    }
+
+    .tb-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .tb-label {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tb-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .tb-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex: 0 0 auto;
+    }
+
+    .tb-btn {
+      appearance: none;
+      border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent);
+      background: transparent;
+      color: var(--bg);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .tb-btn.done {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    @media print {
+      nav.jump, .wake-btn, .timer-row, #timer-bar, .reset-row { display: none !important; }
+      body { padding: 0; font-size: 12px; }
+      .step-card, .card, .callout { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <a class="back" href="../index.html">← Back</a>
+      <button type="button" class="wake-btn" id="wake-btn" aria-pressed="false">Keep screen on</button>
+    </div>
+
+    <header>
+      <h1>Christmas Steamed Lobster Dinner</h1>
+      <div class="meta-row">
+        <time datetime="2026-12-24">2026-12-24</time>
+        <span>2 servings</span>
+        <span>~75 min dinner run</span>
+      </div>
+    </header>
+
+    <nav class="jump" aria-label="Section shortcuts">
+      <a href="#menu">Menu</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#eggnog">Eggnog</a>
+      <a href="#prep">Prep</a>
+      <a href="#finish">Cook</a>
+      <a href="#schedule">Table</a>
+    </nav>
+
+    <section id="menu">
+      <div class="card">
+        <ul class="menu-grid">
+          <li><span class="menu-label">Drink</span><span>Make-ahead <strong>Homemade Eggnog</strong> + cold sparkling water with lemon during dinner</span></li>
+          <li><span class="menu-label">Starter</span><span><strong>Shaved Endive, Radicchio &amp; Pear Salad</strong> with toasted walnuts &amp; champagne-shallot vinaigrette</span></li>
+          <li><span class="menu-label">Main</span><span><strong>Steamed Lobster</strong> with lemon-chive drawn butter &amp; lemon wedges</span></li>
+          <li><span class="menu-label">Side 1</span><span><strong>Thyme-Braised Mushrooms &amp; Glazed Pearl Onions</strong></span></li>
+          <li><span class="menu-label">Side 2</span><span><strong>Crispy Lemon-Garlic Fingerling Potatoes</strong></span></li>
+          <li><span class="menu-label">Side 3</span><span><strong>Lemon-Roasted Asparagus</strong></span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Kitchen &amp; Oven Layout</h3>
+        <ul class="menu-grid">
+          <li><span class="menu-label">Oven</span><span><strong>425°F (220°C)</strong> — Middle rack: potatoes · Lower rack: asparagus (last 8–10 min)</span></li>
+          <li><span class="menu-label">Back burner</span><span>Large pot + steamer basket — lobsters</span></li>
+          <li><span class="menu-label">Front large</span><span>12" skillet — walnuts first, then mushrooms &amp; pearl onions</span></li>
+          <li><span class="menu-label">Small low</span><span>Small saucepan — drawn butter (and blanching unpeeled pearl onions earlier)</span></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>Timing goal:</strong> Cook the mushroom base first, pause it covered off heat during a relaxed <strong>~14-min starter salad</strong>, roast potatoes while eating salad, then finish lobster, butter, potatoes, asparagus, and mushrooms all hot together at <span class="mono">T-0</span>. Make eggnog <strong>4+ hours ahead</strong>.
+      </div>
+    </section>
+
+    <section id="ingredients">
+      <h2>Complete Ingredients &amp; List</h2>
+      <p style="font-size:0.88rem;color:var(--muted)">Tap to check off at the store or while prepping. Checkmarks save automatically on this device.</p>
+
+      <h3>Homemade Eggnog (~2½–3 cups)</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i1"><span><strong>3 large egg yolks</strong> (save whites for a morning omelet)</span></label></li>
+        <li><label><input type="checkbox" data-k="i2"><span><strong>⅓ cup granulated sugar</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i3"><span><strong>1 cup whole milk</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i4"><span><strong>½ cup heavy whipping cream</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i5"><span><strong>½ tsp pure vanilla extract</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i6"><span><strong>¼ tsp freshly grated nutmeg</strong> + extra pinch for garnish</span></label></li>
+        <li><label><input type="checkbox" data-k="i7"><span><strong>Small pinch kosher salt</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i8"><span>Tiny pinch ground cinnamon <span class="tag opt">optional</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i9"><span><strong>2–4 oz bourbon, dark rum, or cognac</strong> (1–2 oz/glass) <span class="tag opt">optional</span></span></label></li>
+      </ul>
+
+      <h3>Starter Salad</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i10"><span><strong>1–2 small heads endive</strong> <span class="tag">on hand</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i11"><span><strong>½ head radicchio</strong> (or 1 very small head) <span class="tag">on hand</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i12"><span><strong>1 ripe pear</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i13"><span><strong>¼ cup walnut halves</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i14"><span><strong>1 tbsp finely minced shallot</strong> (buy 1 shallot)</span></label></li>
+        <li><label><input type="checkbox" data-k="i15"><span><strong>1 tbsp champagne or white wine vinegar</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i16"><span><strong>1 tsp Dijon mustard</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i17"><span><strong>½ tsp honey or maple syrup</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i18"><span><strong>3 tbsp extra-virgin olive oil</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i19"><span>Shaved Parmigiano-Reggiano or goat cheese <span class="tag opt">optional</span></span></label></li>
+      </ul>
+
+      <h3>Main: Steamed Lobster &amp; Drawn Butter</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i20"><span><strong>2 live lobsters</strong> (1¼–1½ lb each)</span></label></li>
+        <li><label><input type="checkbox" data-k="i21"><span><strong>6 tbsp unsalted butter</strong> (1 stick = 8 tbsp covers whole dinner)</span></label></li>
+        <li><label><input type="checkbox" data-k="i22"><span><strong>1 tbsp thinly sliced fresh chives</strong> (buy 1 small pack)</span></label></li>
+        <li><label><input type="checkbox" data-k="i23"><span><strong>3 lemons total</strong> (steamer opt., butter/potato zest, asparagus, wedges)</span></label></li>
+        <li><label><input type="checkbox" data-k="i24"><span>2 inches water + ~2 tbsp kosher salt (for steaming pot)</span></label></li>
+      </ul>
+
+      <h3>Side 1: Mushrooms &amp; Glazed Pearl Onions</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i25"><span><strong>6–8 oz mushrooms</strong> <span class="tag">on hand</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i26"><span><strong>~1 cup (~½ lb) pearl onions</strong> <span class="tag">on hand</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i27"><span><strong>1 tbsp neutral cooking oil</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i28"><span><strong>1½ tbsp unsalted butter</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i29"><span><strong>2 cloves garlic</strong>, finely minced (buy 1 head total)</span></label></li>
+        <li><label><input type="checkbox" data-k="i30"><span><strong>3–4 sprigs fresh thyme</strong> (buy 1 small pack)</span></label></li>
+        <li><label><input type="checkbox" data-k="i31"><span><strong>2–3 tbsp dry white wine, dry sherry, or broth</strong></span></label></li>
+      </ul>
+
+      <h3>Side 2: Crispy Lemon-Garlic Fingerling Potatoes</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i32"><span><strong>¾–1 lb fingerling or baby Yukon Gold potatoes</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i33"><span><strong>1½ tbsp extra-virgin olive oil</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i34"><span><strong>½ tsp kosher salt</strong> + ¼ tsp black pepper</span></label></li>
+        <li><label><input type="checkbox" data-k="i35"><span><strong>½ tsp lemon zest</strong> + <strong>½–1 clove grated garlic</strong></span></label></li>
+        <li><label><input type="checkbox" data-k="i36"><span><strong>1–2 tbsp chopped flat-leaf parsley</strong> (buy 1 bunch)</span></label></li>
+      </ul>
+
+      <h3>Side 3: Lemon-Roasted Asparagus &amp; Table Water</h3>
+      <ul class="check-list">
+        <li><label><input type="checkbox" data-k="i37"><span><strong>1 bunch asparagus</strong> (~1 lb, woody ends trimmed)</span></label></li>
+        <li><label><input type="checkbox" data-k="i38"><span><strong>1 tbsp extra-virgin olive oil</strong> + ¼ tsp kosher salt + black pepper</span></label></li>
+        <li><label><input type="checkbox" data-k="i39"><span><strong>½ lemon</strong> (squeezed after roasting) + shaved Parm <span class="tag opt">optional</span></span></label></li>
+        <li><label><input type="checkbox" data-k="i40"><span><strong>1 bottle cold sparkling water</strong> (750 mL–1 L, palate cleanser)</span></label></li>
+      </ul>
+
+      <p style="font-size:0.86rem;color:var(--muted)"><strong>Est. store run:</strong> ~$68–$114 with pantry staples already at home (~$95–$160 buying all pantry bottles fresh; +$19–$43 for optional cheese &amp; spirit).</p>
+    </section>
+
+    <section id="eggnog">
+      <h2>Step 0: Make-Ahead Homemade Eggnog</h2>
+      <p style="font-size:0.92rem;color:var(--muted)">Make <strong>4+ hours ahead</strong> (or overnight). Cooked custard method reaches <strong>160°F (71°C)</strong> safely.</p>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="e1"><span class="step-title">1. Whisk yolks &amp; sugar</span></label></div>
+        <p>In a medium bowl, whisk <strong>3 egg yolks</strong> and <strong>⅓ cup sugar</strong> until pale and slightly thick (~1 min).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="e2"><span class="step-title">2. Warm spiced milk</span></label></div>
+        <p>Over medium heat in a small saucepan, warm <strong>1 cup whole milk</strong>, <strong>¼ tsp nutmeg</strong>, <strong>pinch salt</strong> (and cinnamon if using) until steaming with tiny bubbles at the edge. <strong>Do not boil.</strong></p>
+      </div>
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="e3"><span class="step-title">3. Temper &amp; cook to 160°F</span></label></div>
+        <p>Slowly ladle <strong>~½ cup hot milk</strong> into the yolk bowl while whisking constantly. Pour back into the saucepan over <strong>medium-low</strong>. Stir constantly until thickened and coating a spoon (<strong>160°F / 71°C</strong>, ~3–5 min).</p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="240" data-label="Eggnog custard (~4 min)">Start 4m timer</button></div>
+      </div>
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="e4"><span class="step-title">4. Finish &amp; chill 4+ hours</span></label></div>
+        <p>Remove from heat immediately and pour (through a fine-mesh strainer if handy) into a jar/pitcher holding <strong>½ cup heavy cream</strong> and <strong>½ tsp vanilla</strong>. Stir smooth, press plastic wrap right onto the surface, and chill <strong>4+ hours</strong>. Serve cold with optional <strong>1–2 oz bourbon/rum/cognac</strong> per glass and fresh nutmeg.</p>
+      </div>
+    </section>
+
+    <section id="prep">
+      <h2>Phase 1–2: Prep &amp; Mushroom Base</h2>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s1"><span class="step-title"><span class="t-badge">T-75</span>Preheat oven &amp; fill lobster pot</span></label></div>
+        <p>Preheat oven to <strong>425°F (220°C)</strong> with racks in <strong>middle</strong> and <strong>lower</strong> positions. Add <strong>2 in water + ~2 tbsp kosher salt</strong> (+ optional squeezed ½ lemon) to your large lobster pot. Cover and leave burner <strong>OFF</strong>.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s2"><span class="step-title"><span class="t-badge">T-70</span>Prep pearl onions (if unpeeled/fresh)</span></label></div>
+        <p>Boil small saucepan of water; ready an ice bath. Blanch pearl onions <strong>60–90 sec</strong>, shock in ice water, snip roots, squeeze from skins, pat dry. Rinse &amp; reserve saucepan for butter. <em>(Already peeled or frozen? Thaw &amp; pat very dry—skip boiling.)</em></p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="75" data-label="Blanch pearl onions">Start 75s timer</button></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s3"><span class="step-title"><span class="t-badge">T-60</span>Toast walnuts in dry skillet</span></label></div>
+        <p>Toast <strong>¼ cup walnut halves</strong> in the dry 12" skillet over medium heat <strong>3–4 min</strong>, shaking often. Transfer to a plate to cool, then roughly chop. Keep skillet on stove.</p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="210" data-label="Toast walnuts">Start 3m30s timer</button></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s4"><span class="step-title"><span class="t-badge">T-55</span>Prep salad greens &amp; vinaigrette</span></label></div>
+        <ul>
+          <li>Slice <strong>endives</strong> thinly on a diagonal. Core &amp; thinly slice <strong>radicchio</strong>; <strong>soak in cold water 10 min</strong> to soften sharpness, then spin/pat completely dry and refrigerate with endives. <em>(Keep pear whole until <span class="mono">T-28</span>.)</em></li>
+          <li>Whisk <strong>1 tbsp minced shallot, 1 tbsp vinegar, 1 tsp Dijon, ½ tsp honey/maple, 3 tbsp EVOO</strong>, salt &amp; pepper.</li>
+        </ul>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="600" data-label="Soak radicchio">Start 10m timer</button></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s5"><span class="step-title"><span class="t-badge">T-50</span>Prep sides, herbs, citrus &amp; table</span></label></div>
+        <ul>
+          <li><strong>Potatoes:</strong> Dry completely, halve lengthwise, toss w/ <strong>1½ tbsp EVOO, ½ tsp salt, ¼ tsp pepper</strong>. Arrange <strong>cut-side down</strong> on sheet pan (leave on counter).</li>
+          <li><strong>Asparagus:</strong> Trim woody ends, toss on second sheet pan w/ <strong>1 tbsp EVOO, ¼ tsp salt, pepper</strong> in single layer (leave on counter).</li>
+          <li><strong>Mushrooms:</strong> Wipe clean, halve (quarter large ones).</li>
+          <li><strong>Garlic &amp; herbs:</strong> Mince 2 cloves (mushrooms); grate ½–1 clove separately (potatoes). Pick 3–4 thyme sprigs; chop 1–2 tbsp parsley; slice 1 tbsp chives.</li>
+          <li><strong>Citrus:</strong> Zest 1 lemon (½ tsp butter, ½ tsp potatoes); halve another for asparagus; cut remainder into table wedges.</li>
+          <li><strong>Table:</strong> Crackers/picks, shell bowl, damp napkins/wipes, 2 small butter bowls, chilled sparkling water.</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s6"><span class="step-title"><span class="t-badge">T-42</span>Sear mushrooms (6–8 min)</span></label></div>
+        <p>Heat <strong>1 tbsp neutral oil</strong> in 12" skillet over <strong>medium-high</strong> until shimmering. Place mushrooms cut-side down in one layer — <strong>no salt yet</strong>. Leave untouched <strong>4–5 min</strong> until deeply browned, flip/stir <strong>2–3 min</strong> more, then season w/ salt &amp; pepper.</p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="300" data-label="Sear mushrooms (side 1)">Start 5m timer</button></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s7"><span class="step-title"><span class="t-badge">T-35</span>Add pearl onions &amp; aromatics, then pause</span></label></div>
+        <p>Lower to <strong>medium</strong>. Add <strong>1½ tbsp butter, pearl onions, 2 cloves minced garlic, 3–4 thyme sprigs</strong>, pinch salt &amp; pepper. Cook gently <strong>4–5 min</strong> until glossy &amp; lightly golden. At <strong><span class="mono">T-30</span>, turn burner OFF and cover.</strong></p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="270" data-label="Sauté pearl onions">Start 4m30s timer</button></div>
+      </div>
+    </section>
+
+    <section id="finish">
+      <h2>Phase 3–4: Salad &amp; Final 14-Min Finish</h2>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s8"><span class="step-title"><span class="t-badge">T-30</span>Potatoes IN + heat lobster water</span></label></div>
+        <p>Slide <strong>potatoes</strong> onto <strong>middle rack</strong> at <strong>425°F</strong> for <strong>28 minutes</strong> (done at <span class="mono">T-2</span>). Turn <strong>lobster pot burner to medium-high</strong> (lid ON).</p>
+        <div class="timer-row"><button type="button" class="timer-btn" data-sec="1680" data-label="Potatoes roasting (middle rack)">Start 28m timer</button></div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s9"><span class="step-title"><span class="t-badge">T-28</span>Toss starter salad &amp; sit down!</span></label></div>
+        <p>Thinly slice <strong>pear</strong>. Toss <strong>endives, radicchio, pear &amp; walnuts</strong> with ~⅔ of vinaigrette (add more only if needed). Top w/ Parm/goat cheese if using. Serve with <strong>chilled eggnog</strong> (or sparkling water now &amp; eggnog after dinner). Enjoy <strong>~14 minutes</strong> off your feet!</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s10"><span class="step-title"><span class="t-badge">T-13</span>Drop live lobsters (rolling boil!)</span></label></div>
+        <p>Verify strong rolling boil (crank high briefly if needed). Leave claw bands <strong>on</strong>. Lower <strong>2 lobsters head-first</strong> into steamer basket, cover tightly:</p>
+        <ul>
+          <li><strong>1½ lb lobsters:</strong> drop at <strong>T-13</strong> → steam <strong>12–14 min</strong></li>
+          <li><strong>1¼ lb lobsters:</strong> drop at <strong>T-11</strong> → steam <strong>10–11 min</strong></li>
+        </ul>
+        <div class="timer-row">
+          <button type="button" class="timer-btn" data-sec="780" data-label="Lobster 1.5 lb (13m)">13m (1½ lb)</button>
+          <button type="button" class="timer-btn" data-sec="660" data-label="Lobster 1.25 lb (11m)">11m (1¼ lb)</button>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s11"><span class="step-title"><span class="t-badge">T-10</span>Asparagus IN oven (lower rack)</span></label></div>
+        <p>Slide <strong>asparagus pan</strong> onto <strong>lower rack</strong> at <strong>425°F</strong>: <strong>8–10 min</strong> for medium/thick spears (wait until <strong>T-8</strong> for very thin spears).</p>
+        <div class="timer-row">
+          <button type="button" class="timer-btn" data-sec="540" data-label="Asparagus (medium)">Start 9m timer</button>
+          <button type="button" class="timer-btn" data-sec="420" data-label="Asparagus (thin)">Start 7m timer</button>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s12"><span class="step-title"><span class="t-badge">T-8</span>Glaze mushrooms &amp; pearl onions</span></label></div>
+        <p>Uncover skillet, heat <strong>medium</strong>, add <strong>2–3 tbsp dry white wine, sherry, or broth</strong>. Scrape up brown bits and simmer <strong>2–3 min</strong> until glossy &amp; fork-tender. Remove thyme stems, taste for salt/pepper, hold on lowest heat.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s13"><span class="step-title"><span class="t-badge">T-6</span>Lemon-chive drawn butter</span></label></div>
+        <p>In small saucepan on <strong>very low heat</strong>, slowly melt <strong>6 tbsp butter</strong> w/ <strong>½ tsp lemon zest</strong> &amp; tiny pinch salt (<strong>do not boil</strong>). <em>Optional: pull off heat 1 min &amp; skim white milk foam.</em> Stir in <strong>1 tbsp chives</strong> off heat; cover.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s14"><span class="step-title"><span class="t-badge">T-2</span>Pull both sheet pans &amp; finish</span></label></div>
+        <ul>
+          <li><strong>Potatoes:</strong> Toss hot right on pan w/ <strong>½ tsp lemon zest, ½–1 clove grated garlic &amp; 1–2 tbsp parsley</strong>.</li>
+          <li><strong>Asparagus:</strong> Bright green, crisp-tender, lightly charred tips — squeeze <strong>½ lemon</strong> over hot spears (+ optional shaved Parm).</li>
+        </ul>
+      </div>
+
+      <div class="step-card">
+        <div class="step-head"><label class="step-check"><input type="checkbox" data-k="s15"><span class="step-title"><span class="t-badge">T-0</span>Pull lobsters, rest 1–2 min &amp; plate!</span></label></div>
+        <p>Lift lobsters onto a platter/board to drain <strong>1–2 min</strong>. <strong>Check:</strong> bright red shells, opaque white tail meat, <strong>135–140°F (57–60°C)</strong> in thickest part of tail. Crack claws slightly, plate all 4 hot dishes together, divide warm butter, add lemon wedges &amp; cold sparkling water!</p>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2>At-a-Glance Kitchen Cheat Sheet</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Clock</th><th>Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="clock">4+ hrs ahead</td><td>Make &amp; chill <strong>homemade eggnog</strong> (plastic wrap on surface)</td></tr>
+            <tr><td class="clock">T-75 → T-42</td><td>Preheat 425°F; prep pot, pearl onions, walnuts, salad, dressing, potatoes, asparagus, herbs/citrus, table</td></tr>
+            <tr><td class="clock">T-42 → T-30</td><td>Sear <strong>mushrooms</strong> + <strong>pearl onions/butter/garlic/thyme</strong> → OFF &amp; cover</td></tr>
+            <tr><td class="clock">T-30</td><td><strong>Potatoes IN</strong> middle rack (28m); lobster pot → med-high</td></tr>
+            <tr><td class="clock">T-28 → T-14</td><td>Toss <strong>starter salad</strong>, pour eggnog (or save), sit &amp; eat</td></tr>
+            <tr><td class="clock">T-13 / T-11</td><td>Rolling boil → <strong>drop lobsters</strong> (13m for 1½ lb / 11m for 1¼ lb)</td></tr>
+            <tr><td class="clock">T-10 (T-8 thin)</td><td><strong>Asparagus IN</strong> lower rack (8–10m)</td></tr>
+            <tr><td class="clock">T-8</td><td>Glaze mushrooms/onions w/ 2–3 tbsp wine/broth → hold low</td></tr>
+            <tr><td class="clock">T-6</td><td>Slow-melt butter + lemon zest + salt → stir in chives off heat</td></tr>
+            <tr><td class="clock">T-2</td><td><strong>Pull potatoes &amp; asparagus</strong> — finish w/ zest/garlic/parsley &amp; lemon</td></tr>
+            <tr><td class="clock">T-0</td><td><strong>Pull lobsters</strong>, drain 1–2m, plate everything hot &amp; serve</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Quick Rescue Notes</h3>
+      <ul class="rescue-list">
+        <li><strong>Lingering over salad?</strong> Wait to drop lobsters until you stand up. If potatoes finish early, turn oven <strong>off</strong> and crack the door 1 inch — they stay hot &amp; crisp for <strong>5–8 min</strong>.</li>
+        <li><strong>Pearl onions still firm at <span class="mono">T-8</span>?</strong> Add <strong>2 tbsp water</strong> with the wine/broth, cover 3 min, then uncover and reduce.</li>
+        <li><strong>Easy serving:</strong> Snip down the soft underside of each lobster tail with kitchen shears and gently crack claws before plating.</li>
+      </ul>
+    </section>
+
+    <div class="reset-row">
+      <span id="progress-text">0 checked</span>
+      <button type="button" class="reset-btn" id="reset-btn">Reset all checks</button>
+    </div>
+  </main>
+
+  <div id="timer-bar" role="status" aria-live="polite">
+    <div class="tb-info">
+      <span class="tb-label" id="tb-label">Timer</span>
+      <span class="tb-time" id="tb-time">00:00</span>
+    </div>
+    <div class="tb-actions">
+      <button type="button" class="tb-btn" id="tb-toggle">Pause</button>
+      <button type="button" class="tb-btn" id="tb-stop">Stop</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORE = "xmas-lobster-2026-v1";
+      var checks = document.querySelectorAll('input[type="checkbox"][data-k]');
+      var progressEl = document.getElementById("progress-text");
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORE) || "{}") || {}; } catch (e) {}
+
+      function updateProgress() {
+        var done = 0;
+        checks.forEach(function (c) { if (c.checked) done++; });
+        progressEl.textContent = done + " / " + checks.length + " checked";
+      }
+
+      checks.forEach(function (c) {
+        if (saved[c.dataset.k]) c.checked = true;
+        c.addEventListener("change", function () {
+          saved[c.dataset.k] = c.checked;
+          try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        if (!confirm("Clear all checkmarks?")) return;
+        saved = {};
+        checks.forEach(function (c) { c.checked = false; });
+        try { localStorage.removeItem(STORE); } catch (e) {}
+        updateProgress();
+      });
+
+      // Screen Wake Lock
+      var wakeBtn = document.getElementById("wake-btn");
+      var wakeLock = null;
+      async function toggleWake() {
+        if (!("wakeLock" in navigator)) {
+          wakeBtn.textContent = "Keep-awake N/A";
+          wakeBtn.disabled = true;
+          return;
+        }
+        try {
+          if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+            wakeBtn.setAttribute("aria-pressed", "false");
+            wakeBtn.textContent = "Keep screen on";
+          } else {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeBtn.setAttribute("aria-pressed", "true");
+            wakeBtn.textContent = "Screen on";
+            wakeLock.addEventListener("release", function () {
+              wakeLock = null;
+              wakeBtn.setAttribute("aria-pressed", "false");
+              wakeBtn.textContent = "Keep screen on";
+            });
+          }
+        } catch (e) {}
+      }
+      wakeBtn.addEventListener("click", toggleWake);
+      document.addEventListener("visibilitychange", async function () {
+        if (document.visibilityState === "visible" && wakeBtn.getAttribute("aria-pressed") === "true" && !wakeLock && "wakeLock" in navigator) {
+          try { wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
+        }
+      });
+
+      // Built-in kitchen timer
+      var bar = document.getElementById("timer-bar");
+      var lbl = document.getElementById("tb-label");
+      var timeEl = document.getElementById("tb-time");
+      var toggleBtn = document.getElementById("tb-toggle");
+      var stopBtn = document.getElementById("tb-stop");
+      var interval = null, remaining = 0, running = false, endAt = 0;
+
+      function fmt(s) {
+        s = Math.max(0, Math.ceil(s));
+        var m = Math.floor(s / 60), sec = s % 60;
+        return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+      }
+
+      function chime() {
+        try {
+          var ctx = new (window.AudioContext || window.webkitAudioContext)();
+          [0, 0.25, 0.5].forEach(function (offset) {
+            var osc = ctx.createOscillator(), g = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = 880;
+            g.gain.setValueAtTime(0.001, ctx.currentTime + offset);
+            g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + offset + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.22);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset);
+            osc.stop(ctx.currentTime + offset + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      function tick() {
+        remaining = (endAt - Date.now()) / 1000;
+        if (remaining <= 0) {
+          clearInterval(interval);
+          interval = null;
+          running = false;
+          remaining = 0;
+          timeEl.textContent = "DONE!";
+          toggleBtn.className = "tb-btn done";
+          toggleBtn.textContent = "OK";
+          chime();
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+          return;
+        }
+        timeEl.textContent = fmt(remaining);
+      }
+
+      function startTimer(sec, label) {
+        if (interval) clearInterval(interval);
+        lbl.textContent = label;
+        remaining = sec;
+        endAt = Date.now() + sec * 1000;
+        running = true;
+        toggleBtn.className = "tb-btn";
+        toggleBtn.textContent = "Pause";
+        timeEl.textContent = fmt(remaining);
+        bar.classList.add("visible");
+        interval = setInterval(tick, 250);
+      }
+
+      document.querySelectorAll(".timer-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          startTimer(Number(btn.dataset.sec), btn.dataset.label);
+        });
+      });
+
+      toggleBtn.addEventListener("click", function () {
+        if (remaining <= 0) {
+          bar.classList.remove("visible");
+          return;
+        }
+        if (running) {
+          clearInterval(interval);
+          interval = null;
+          remaining = Math.max(0, (endAt - Date.now()) / 1000);
+          running = false;
+          toggleBtn.textContent = "Resume";
+        } else {
+          endAt = Date.now() + remaining * 1000;
+          running = true;
+          toggleBtn.textContent = "Pause";
+          interval = setInterval(tick, 250);
+        }
+      });
+
+      stopBtn.addEventListener("click", function () {
+        if (interval) clearInterval(interval);
+        interval = null;
+        running = false;
+        remaining = 0;
+        bar.classList.remove("visible");
+      });
+    })();
+  </script>
+</body>
+</html>
