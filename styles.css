@@ -54,17 +54,28 @@ td {
 
 .profession {
     margin-top: 6px;
-    line-height: 2em;
+    line-height: 1.6em;
 }
-.profession a {
+.uni {
+    line-height: 1.6em;
+}
+.profession a,
+.profession a:focus,
+.profession a:active {
     color: #000;
+    outline: none;
+    text-decoration: none;
 }
 .profession a:hover {
     text-decoration: none;
     color: #3f51b5;
 }
-.uni a {
+.uni a,
+.uni a:focus,
+.uni a:active {
     color: #000;
+    outline: none;
+    text-decoration: none;
 }
 .uni a:hover {
     text-decoration: none;
