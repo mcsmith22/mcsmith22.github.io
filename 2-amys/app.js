@@ -1,12 +1,10 @@
 (function () {
   "use strict";
 
-  var STORE = "two-amys-v1";
+  var STORE = "two-amys-v2";
   var DEFAULT_STATE = {
     checks: {},
     cheese: "purist",     // "purist" | "blend"
-    crostini: "v1",       // "v1" | "v2" | "both" (tabs show v1 or v2; shop supports v1/v2/both)
-    crostiniTab: "v1",    // "v1" | "v2"
     creami: "1",          // "1" | "1.5" | "2"
     swirlOpen: false,
     shopDishes: {
@@ -14,7 +12,6 @@
       suppli: true,
       meatballs: true,
       pizza: true,
-      crostini: true,
       creami: true
     }
   };
@@ -25,10 +22,16 @@
     if (raw) {
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object") {
-        state = Object.assign(state, parsed);
-        if (!state.checks || typeof state.checks !== "object") state.checks = {};
-        if (!state.shopDishes || typeof state.shopDishes !== "object") {
-          state.shopDishes = Object.assign({}, DEFAULT_STATE.shopDishes);
+        state.checks = (parsed.checks && typeof parsed.checks === "object") ? parsed.checks : {};
+        state.cheese = parsed.cheese === "blend" ? "blend" : "purist";
+        state.creami = (parsed.creami === "1.5" || parsed.creami === "2") ? parsed.creami : "1";
+        state.swirlOpen = !!parsed.swirlOpen;
+        if (parsed.shopDishes && typeof parsed.shopDishes === "object") {
+          Object.keys(DEFAULT_STATE.shopDishes).forEach(function (k) {
+            if (typeof parsed.shopDishes[k] === "boolean") {
+              state.shopDishes[k] = parsed.shopDishes[k];
+            }
+          });
         }
       }
     }
@@ -51,6 +54,8 @@
       milk: "¾ cup (180ml)",
       cream: "½ cup (120ml)",
       yolk: "1 large",
+      yolkMin: 1,
+      yolkMax: 1,
       sugarCust: "¼ cup (50g)",
       saltCust: "⅛ tsp",
       vanilla: "¼ tsp",
@@ -61,7 +66,8 @@
       shopChoc: "1½ oz (42g)",
       shopCoconut: "¾ tsp",
       shopMilk: "¾ cup (180ml) + 1 tbsp re-spin",
-      shopCream: "½ cup (120ml)"
+      shopCream: "½ cup (120ml)",
+      shopSugarTotal: "¼ cup + 2½ tbsp (82g)"
     },
     "1.5": {
       yieldLabel: "1 Deluxe Pint (24 oz · ~2⅝ cups base)",
@@ -72,6 +78,8 @@
       milk: "1⅛ cups (270ml)",
       cream: "¾ cup (180ml)",
       yolk: "1–2 large (1½ yolks)",
+      yolkMin: 1,
+      yolkMax: 2,
       sugarCust: "6 tbsp (75g)",
       saltCust: "scant ¼ tsp",
       vanilla: "⅜ tsp",
@@ -82,7 +90,8 @@
       shopChoc: "2¼ oz (63g)",
       shopCoconut: "1⅛ tsp",
       shopMilk: "1⅛ cups (270ml) + 1½ tbsp re-spin",
-      shopCream: "¾ cup (180ml)"
+      shopCream: "¾ cup (180ml)",
+      shopSugarTotal: "½ cup + 1¾ tbsp (123g)"
     },
     "2": {
       yieldLabel: "2 Standard Pints (32 oz total · ~3½ cups base)",
@@ -93,6 +102,8 @@
       milk: "1½ cups (360ml)",
       cream: "1 cup (240ml)",
       yolk: "2 large",
+      yolkMin: 2,
+      yolkMax: 2,
       sugarCust: "½ cup (100g)",
       saltCust: "¼ tsp",
       vanilla: "½ tsp",
@@ -103,94 +114,233 @@
       shopChoc: "3 oz (84g)",
       shopCoconut: "1½ tsp",
       shopMilk: "1½ cups (360ml) + 2 tbsp re-spin",
-      shopCream: "1 cup (240ml)"
+      shopCream: "1 cup (240ml)",
+      shopSugarTotal: "½ cup + 5 tbsp (164g)"
     }
   };
 
   /* --------------------------------------------------------------
-   * Consolidated Shopping List Data (Cross-Checked to All 6 Recipes)
+   * Dynamic Shopping List Builder (Exact Quantities Per Active Set)
    * -------------------------------------------------------------- */
   var DISH_LABELS = {
     eggs: "Eggs",
     suppli: "Supplì",
     meatballs: "Meatballs",
     pizza: "Pizza",
-    crostini: "Crostini",
     creami: "Creami"
   };
 
   function buildShoppingCategories() {
+    var d = state.shopDishes;
     var cs = CREAMI_SCALE[state.creami] || CREAMI_SCALE["1"];
-    var cm = state.crostini; // "v1" | "v2" | "both"
-    var useV1 = cm === "v1" || cm === "both";
-    var useV2 = cm === "v2" || cm === "both";
     var purist = state.cheese === "purist";
 
-    var items = [
+    function dynamicItem(id, cat, dishes, buildText) {
+      var active = dishes.filter(function (k) { return !!d[k]; });
+      if (active.length === 0) return null;
+      return {
+        id: id,
+        cat: cat,
+        dishes: dishes,
+        active: active,
+        text: buildText(active)
+      };
+    }
+
+    var rawItems = [
       // PRODUCE
-      { id: "sh-lemons", cat: "Produce", text: "Lemons (3–4 medium — juice & zest)", dishes: ["eggs", "crostini", "creami"] },
-      { id: "sh-parsley", cat: "Produce", text: "Flat-leaf parsley (2 bunches — 1½ cups leaves + garnishes)", dishes: ["eggs", "meatballs", "crostini"], note: function () { return useV1 ? "includes V1 rillettes" : ""; } },
-      { id: "sh-chives", cat: "Produce", text: "Fresh chives (1–2 bunches)", dishes: ["eggs", "crostini"] },
-      { id: "sh-basil", cat: "Produce", text: "Fresh basil (1 sprig for tomato sauce)", dishes: ["meatballs"] },
-      { id: "sh-garlic", cat: "Produce", text: "Garlic (1 head — 4–5 cloves total)", dishes: ["eggs", "suppli", "meatballs"] },
-      { id: "sh-onion", cat: "Produce", text: "Yellow onion (1 small)", dishes: ["suppli"] },
-      { id: "sh-mushrooms", cat: "Produce", text: "Cremini, maitake, or oyster mushrooms (6–8 oz)", dishes: ["pizza"] },
-      { id: "sh-thyme", cat: "Produce", text: "Fresh thyme (optional, for mushrooms)", dishes: ["pizza"] },
-      { id: "sh-cucumber", cat: "Produce", text: "½ English cucumber or 2 Persian cucumbers", dishes: ["crostini"], when: useV2 },
-      { id: "sh-dill", cat: "Produce", text: "Fresh dill fronds (optional garnish)", dishes: ["crostini"], when: useV2 },
-      { id: "sh-blueberries", cat: "Produce", text: "Blueberries — frozen wild Maine best (" + cs.shopBlueberries + ")", dishes: ["creami"] },
+      dynamicItem("sh-lemons", "Produce", ["eggs", "creami"], function () {
+        if (d.eggs && d.creami) return "Lemons (~2–3 medium — ¼ cup + squeeze Eggs; " + cs.lemonJuice + " Creami)";
+        if (d.eggs) return "Lemons (~2 medium — ¼ cup juice + small squeeze)";
+        return "Lemon (1 medium — " + cs.lemonJuice + " juice)";
+      }),
+      dynamicItem("sh-parsley", "Produce", ["eggs", "meatballs"], function () {
+        if (d.eggs && d.meatballs) return "Flat-leaf parsley (1–2 bunches — 1½ cups leaves + 2 tbsp)";
+        if (d.eggs) return "Flat-leaf parsley (1 large bunch — 1½ cups leaves)";
+        return "Flat-leaf parsley (1 small bunch — 2 tbsp chopped)";
+      }),
+      dynamicItem("sh-chives", "Produce", ["eggs"], function () {
+        return "Fresh chives (1 bunch — ½ cup chopped)";
+      }),
+      dynamicItem("sh-basil", "Produce", ["meatballs"], function () {
+        return "Fresh basil (1 small bunch — 1 sprig for tomato sauce)";
+      }),
+      dynamicItem("sh-garlic", "Produce", ["eggs", "suppli", "meatballs"], function () {
+        var min = (d.eggs ? 1 : 0) + (d.suppli ? 1 : 0) + (d.meatballs ? 2 : 0);
+        var max = (d.eggs ? 1 : 0) + (d.suppli ? 1 : 0) + (d.meatballs ? 3 : 0);
+        var cloves = min === max ? min + (min === 1 ? " clove" : " cloves") : min + "–" + max + " cloves";
+        return "Garlic (1 head — " + cloves + " needed)";
+      }),
+      dynamicItem("sh-onion", "Produce", ["suppli"], function () {
+        return "Yellow onion (1 small — ½ minced)";
+      }),
+      dynamicItem("sh-mushrooms", "Produce", ["pizza"], function () {
+        return "Cremini, maitake, or oyster mushrooms (6–8 oz)";
+      }),
+      dynamicItem("sh-thyme", "Produce", ["pizza"], function () {
+        return "Fresh thyme (optional, for mushrooms)";
+      }),
+      dynamicItem("sh-blueberries", "Produce", ["creami"], function () {
+        return "Blueberries — frozen wild Maine best (" + cs.shopBlueberries + ")";
+      }),
 
       // DAIRY & CHEESE
-      { id: "sh-eggs", cat: "Dairy & Cheese", text: "Large eggs (2 dozen — up to ~20 used incl. yolks & breading)", dishes: ["eggs", "suppli", "meatballs", "creami"] },
-      { id: "sh-butter", cat: "Dairy & Cheese", text: useV1 ? "Unsalted butter (3 tbsp Supplì) + cultured unsalted butter (2 tbsp V1, or crème fraîche)" : "Unsalted butter (3 tbsp)", dishes: useV1 ? ["suppli", "crostini"] : ["suppli"] },
-      { id: "sh-milk", cat: "Dairy & Cheese", text: "Whole milk (" + (state.shopDishes.meatballs && state.shopDishes.creami ? "⅓–½ cup + " + cs.shopMilk : state.shopDishes.creami ? cs.shopMilk : "⅓–½ cup") + ")", dishes: ["meatballs", "creami"] },
-      { id: "sh-cream", cat: "Dairy & Cheese", text: "Heavy whipping cream (" + (useV2 && state.shopDishes.crostini ? cs.shopCream + " Creami + 3 tbsp V2 (or crème fraîche)" : cs.shopCream) + ")", dishes: useV2 ? ["creami", "crostini"] : ["creami"] },
-      { id: "sh-grana", cat: "Dairy & Cheese", text: "Grana Padano or Parmigiano-Reggiano wedge (~8–10 oz to freshly grate)", dishes: ["suppli", "meatballs", "pizza"] },
-      { id: "sh-fior", cat: "Dairy & Cheese", text: "Fresh mozzarella / fior di latte (" + (purist ? "6–8 oz Supplì + 12–16 oz Pizza, 100% drained" : "6–8 oz Supplì + ~9–11 oz Pizza, drained") + ")", dishes: ["suppli", "pizza"] },
-      { id: "sh-lmm", cat: "Dairy & Cheese", text: "Whole-milk low-moisture mozzarella block (4–5 oz — solid deli block, never pre-shredded)", dishes: ["pizza"], when: !purist },
-      { id: "sh-ricotta", cat: "Dairy & Cheese", text: "Whole sheep's-milk ricotta (¾ cup, drained)", dishes: ["crostini"], when: useV1 },
-      { id: "sh-goat", cat: "Dairy & Cheese", text: "Soft fresh goat cheese / chèvre (6 oz)", dishes: ["crostini"], when: useV2 },
+      dynamicItem("sh-eggs", "Dairy & Cheese", ["eggs", "suppli", "meatballs", "creami"], function () {
+        var min = (d.eggs ? 14 : 0) + (d.suppli ? 3 : 0) + (d.meatballs ? 1 : 0) + (d.creami ? cs.yolkMin : 0);
+        var max = (d.eggs ? 14 : 0) + (d.suppli ? 3 : 0) + (d.meatballs ? 1 : 0) + (d.creami ? cs.yolkMax : 0);
+        var count = min === max ? String(min) : min + "–" + max;
+        var pack = max <= 6 ? "half-dozen carton" : max <= 12 ? "1 dozen" : max <= 18 ? "18-count carton" : "2 dozen";
+        var parts = [];
+        if (d.eggs) parts.push("12 boiled + 1 whole + 1 yolk");
+        if (d.suppli) parts.push("1 bind + 2 breading");
+        if (d.meatballs) parts.push("1 meat");
+        if (d.creami) parts.push(cs.yolk + " yolk" + (cs.yolkMax > 1 ? "s" : ""));
+        return "Large eggs (" + count + " needed — buy " + pack + ": " + parts.join("; ") + ")";
+      }),
+      dynamicItem("sh-butter", "Dairy & Cheese", ["suppli"], function () {
+        return "Unsalted butter (3 tbsp)";
+      }),
+      dynamicItem("sh-milk", "Dairy & Cheese", ["meatballs", "creami"], function () {
+        if (d.meatballs && d.creami) return "Whole milk (⅓–½ cup meatballs + " + cs.shopMilk + " Creami)";
+        if (d.meatballs) return "Whole milk (⅓–½ cup)";
+        return "Whole milk (" + cs.shopMilk + ")";
+      }),
+      dynamicItem("sh-cream", "Dairy & Cheese", ["creami"], function () {
+        return "Heavy whipping cream (" + cs.shopCream + ")";
+      }),
+      dynamicItem("sh-grana", "Dairy & Cheese", ["suppli", "meatballs", "pizza"], function () {
+        var parts = [];
+        if (d.suppli) parts.push("½ cup Supplì");
+        if (d.meatballs) parts.push("½ cup + topping Meatballs");
+        if (d.pizza) parts.push("base dusting Pizza");
+        var n = (d.suppli ? 1 : 0) + (d.meatballs ? 1 : 0) + (d.pizza ? 1 : 0);
+        var size = n === 1 ? (d.pizza ? "~2–3 oz" : "~4 oz") : n === 2 ? "~6–7 oz" : "~8–10 oz";
+        return "Grana Padano or Parmigiano-Reggiano wedge (" + size + " to grate: " + parts.join(", ") + ")";
+      }),
+      dynamicItem("sh-fior", "Dairy & Cheese", ["suppli", "pizza"], function () {
+        if (d.suppli && d.pizza) {
+          return purist
+            ? "Fresh mozzarella / fior di latte (6–8 oz Supplì + 12–16 oz Pizza, 100% drained)"
+            : "Fresh mozzarella / fior di latte (6–8 oz Supplì + ~9–11 oz Pizza, drained)";
+        }
+        if (d.suppli) return "Fresh mozzarella (6–8 oz, drained — or whole-milk low-moisture block)";
+        return purist
+          ? "Fresh mozzarella / fior di latte (12–16 oz, drained on paper towels)"
+          : "Fresh mozzarella / fior di latte (~9–11 oz, drained — 70% of blend)";
+      }),
+      (d.pizza && !purist) ? dynamicItem("sh-lmm", "Dairy & Cheese", ["pizza"], function () {
+        return "Whole-milk low-moisture mozzarella block (4–5 oz — solid deli block, never pre-shredded)";
+      }) : null,
 
       // MEAT & SEAFOOD
-      { id: "sh-pork", cat: "Meat & Seafood", text: "Ground pork (½ lb)", dishes: ["meatballs"] },
-      { id: "sh-beef", cat: "Meat & Seafood", text: "80/20 ground beef chuck (½ lb)", dishes: ["meatballs"] },
-      { id: "sh-pep", cat: "Meat & Seafood", text: "Natural-casing stick pepperoni (Ezzo, Margherita, or Hormel Cup & Crisp) or salame piccante (~5–6 oz)", dishes: ["pizza"] },
-      { id: "sh-hotsalmon", cat: "Meat & Seafood", text: "Hot-smoked salmon, flaky kippered style (8 oz — or skin-on fillet if BGE smoking)", dishes: ["crostini"], when: useV1 },
-      { id: "sh-coldsalmon", cat: "Meat & Seafood", text: "Cold-smoked salmon, Scottish or Nova style (6–8 oz thinly sliced)", dishes: ["crostini"], when: useV2 },
-      { id: "sh-anchovy", cat: "Meat & Seafood", text: "Oil-packed anchovy fillets (12 fillets / ~1 2-oz tin)", dishes: ["eggs"] },
+      dynamicItem("sh-pork", "Meat & Seafood", ["meatballs"], function () {
+        return "Ground pork (½ lb)";
+      }),
+      dynamicItem("sh-beef", "Meat & Seafood", ["meatballs"], function () {
+        return "80/20 ground beef chuck (½ lb)";
+      }),
+      dynamicItem("sh-pep", "Meat & Seafood", ["pizza"], function () {
+        return "Natural-casing stick pepperoni (Ezzo, Margherita, or Hormel Cup & Crisp) or salame piccante (~5–6 oz)";
+      }),
+      dynamicItem("sh-anchovy", "Meat & Seafood", ["eggs"], function () {
+        return "Oil-packed anchovy fillets (12 fillets / ~1 2-oz tin)";
+      }),
 
       // BAKERY & DRY GOODS
-      { id: "sh-00", cat: "Bakery & Dry Goods", text: "Italian Tipo 00 flour — Caputo Pizzeria Blue or Red (360g)", dishes: ["pizza"] },
-      { id: "sh-breadflour", cat: "Bakery & Dry Goods", text: "Bread flour — e.g., King Arthur (120g)", dishes: ["pizza"] },
-      { id: "sh-ap", cat: "Bakery & Dry Goods", text: "All-purpose flour (½ cup for breading)", dishes: ["suppli"] },
-      { id: "sh-yeast", cat: "Bakery & Dry Goods", text: "Instant dry yeast (1.2g / scant ⅜ tsp)", dishes: ["pizza"] },
-      { id: "sh-rice", cat: "Bakery & Dry Goods", text: "Arborio or Carnaroli rice (1½ cups / 300g)", dishes: ["suppli"] },
-      { id: "sh-finecrumbs", cat: "Bakery & Dry Goods", text: "Fine plain Italian-style breadcrumbs (1½ cups — avoid chunky panko)", dishes: ["suppli"] },
-      { id: "sh-rusticbread", cat: "Bakery & Dry Goods", text: "Day-old rustic white bread (1 cup fresh crumbs + charred slices for serving)", dishes: ["meatballs"] },
-      { id: "sh-durum", cat: "Bakery & Dry Goods", text: "Crusty semolina or durum sourdough loaf (for crostini)", dishes: ["crostini"] },
-      { id: "sh-sanmarzano", cat: "Bakery & Dry Goods", text: "Whole peeled San Marzano tomatoes, DOP or Bianco DiNapoli (2 × 28 oz cans — pizza + meatballs/supplì)", dishes: ["suppli", "meatballs", "pizza"] },
-      { id: "sh-stock", cat: "Bakery & Dry Goods", text: "Vegetable stock (3½–4 cups / 1 quart)", dishes: ["suppli"] },
-      { id: "sh-sugar", cat: "Bakery & Dry Goods", text: "Granulated sugar (" + cs.sugarRed + " + " + cs.sugarCust + " Creami" + (useV1 ? " + 2 tbsp jelly" : "") + (useV2 ? " + ½ tsp cucumbers" : "") + ")", dishes: ["crostini", "creami"] },
-      { id: "sh-gelatin", cat: "Bakery & Dry Goods", text: "Unflavored powdered gelatin (1 tsp / ~½ envelope)", dishes: ["crostini"], when: useV1 },
-      { id: "sh-choc", cat: "Bakery & Dry Goods", text: "60%–70% bittersweet chocolate bar — Guittard, Valrhona, or Lindt (" + cs.shopChoc + ", not chips)", dishes: ["creami"] },
+      dynamicItem("sh-00", "Bakery & Dry Goods", ["pizza"], function () {
+        return "Italian Tipo 00 flour — Caputo Pizzeria Blue or Red (360g)";
+      }),
+      dynamicItem("sh-breadflour", "Bakery & Dry Goods", ["pizza"], function () {
+        return "Bread flour — e.g., King Arthur (120g)";
+      }),
+      dynamicItem("sh-ap", "Bakery & Dry Goods", ["suppli"], function () {
+        return "All-purpose flour (½ cup for breading)";
+      }),
+      dynamicItem("sh-yeast", "Bakery & Dry Goods", ["pizza"], function () {
+        return "Instant dry yeast (1.2g / scant ⅜ tsp)";
+      }),
+      dynamicItem("sh-rice", "Bakery & Dry Goods", ["suppli"], function () {
+        return "Arborio or Carnaroli rice (1½ cups / 300g)";
+      }),
+      dynamicItem("sh-finecrumbs", "Bakery & Dry Goods", ["suppli"], function () {
+        return "Fine plain Italian-style breadcrumbs (1½ cups — avoid chunky panko)";
+      }),
+      dynamicItem("sh-rusticbread", "Bakery & Dry Goods", ["meatballs"], function () {
+        return "Day-old rustic white bread (1 cup fresh crumbs + charred slices for serving)";
+      }),
+      dynamicItem("sh-sanmarzano", "Bakery & Dry Goods", ["suppli", "meatballs", "pizza"], function () {
+        if (d.pizza && (d.suppli || d.meatballs)) {
+          var sideParts = [];
+          if (d.suppli) sideParts.push("1 cup Supplì");
+          if (d.meatballs) sideParts.push("1½ cups Meatballs");
+          return "Whole peeled San Marzano tomatoes, DOP or Bianco DiNapoli (2 × 28 oz cans — 1 Pizza + 1 for " + sideParts.join(" & ") + ")";
+        }
+        if (d.pizza) return "Whole peeled San Marzano tomatoes, DOP or Bianco DiNapoli (1 × 28 oz can — hand-crushed)";
+        if (d.suppli && d.meatballs) return "Whole peeled San Marzano tomatoes (1 × 28 oz can — covers 1 cup Supplì + 1½ cups Meatballs)";
+        if (d.suppli) return "Crushed San Marzano tomatoes or passata (1 cup needed — 1 can/jar)";
+        return "Crushed San Marzano tomatoes (1½ cups needed — 1 × 28 oz can)";
+      }),
+      dynamicItem("sh-stock", "Bakery & Dry Goods", ["suppli"], function () {
+        return "Vegetable stock (3½–4 cups / 1 quart)";
+      }),
+      dynamicItem("sh-sugar", "Bakery & Dry Goods", ["creami"], function () {
+        return "Granulated sugar (" + cs.shopSugarTotal + ")";
+      }),
+      dynamicItem("sh-choc", "Bakery & Dry Goods", ["creami"], function () {
+        return "60%–70% bittersweet chocolate bar — Guittard, Valrhona, or Lindt (" + cs.shopChoc + ", not chips)";
+      }),
 
       // OILS, CONDIMENTS, SPICES & WINE
-      { id: "sh-mildev", cat: "Oils, Condiments, Spices & Wine", text: "Mild olive oil — NOT peppery EVOO (1½ cups for emulsion)", dishes: ["eggs"] },
-      { id: "sh-evoo", cat: "Oils, Condiments, Spices & Wine", text: "Good extra-virgin olive oil (green sauce, risotto, sauce, pizza finish, crostini)", dishes: ["eggs", "suppli", "meatballs", "pizza", "crostini"] },
-      { id: "sh-fryoil", cat: "Oils, Condiments, Spices & Wine", text: "Neutral frying oil — canola or peanut (for frying supplì)", dishes: ["suppli"] },
-      { id: "sh-coconut", cat: "Oils, Condiments, Spices & Wine", text: "Refined coconut oil (" + cs.shopCoconut + ")", dishes: ["creami"] },
-      { id: "sh-whitewine", cat: "Oils, Condiments, Spices & Wine", text: "Dry white wine (½ cup)", dishes: ["suppli"] },
-      { id: "sh-moscato", cat: "Oils, Condiments, Spices & Wine", text: "Moscato d'Asti or lightly sweet floral white wine (1 cup)", dishes: ["crostini"], when: useV1 },
-      { id: "sh-vinegar", cat: "Oils, Condiments, Spices & Wine", text: "White wine or champagne vinegar (1 tbsp)", dishes: ["crostini"], when: useV2 },
-      { id: "sh-drymust", cat: "Oils, Condiments, Spices & Wine", text: "Dry mustard — Colman's (1 tbsp)", dishes: ["eggs"] },
-      { id: "sh-curry", cat: "Oils, Condiments, Spices & Wine", text: "Curry powder (½ tsp)", dishes: ["eggs"] },
-      { id: "sh-grainmust", cat: "Oils, Condiments, Spices & Wine", text: "Coarse-grain mustard (1 tsp)", dishes: ["eggs"] },
-      { id: "sh-capers", cat: "Oils, Condiments, Spices & Wine", text: "Capers, drained (1 tbsp + optional garnish)", dishes: useV2 ? ["eggs", "crostini"] : ["eggs"] },
-      { id: "sh-pickle", cat: "Oils, Condiments, Spices & Wine", text: "Dill pickle (2 tbsp finely chopped)", dishes: ["eggs"] },
-      { id: "sh-vanilla", cat: "Oils, Condiments, Spices & Wine", text: "Pure vanilla extract (" + cs.vanilla + ", optional)", dishes: ["creami"] },
-      { id: "sh-nutmeg", cat: "Oils, Condiments, Spices & Wine", text: "Whole nutmeg (optional pinch)", dishes: ["meatballs"] },
-      { id: "sh-salt", cat: "Oils, Condiments, Spices & Wine", text: "Kosher salt, fine sea salt, flaky sea salt & black pepper", dishes: ["eggs", "suppli", "meatballs", "pizza", "crostini", "creami"] }
-    ];
+      dynamicItem("sh-mildev", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Mild olive oil — NOT peppery EVOO (1½ cups for emulsion)";
+      }),
+      dynamicItem("sh-evoo", "Oils, Condiments, Spices & Wine", ["eggs", "suppli", "meatballs", "pizza"], function () {
+        var parts = [];
+        if (d.eggs) parts.push("½ cup green sauce");
+        if (d.suppli) parts.push("2 tbsp risotto");
+        if (d.meatballs) parts.push("2 tbsp sauce");
+        if (d.pizza) parts.push("1 tbsp dough + finishing drizzle");
+        return "Good extra-virgin olive oil (" + parts.join(", ") + ")";
+      }),
+      dynamicItem("sh-fryoil", "Oils, Condiments, Spices & Wine", ["suppli"], function () {
+        return "Neutral frying oil — canola or peanut (for deep-frying)";
+      }),
+      dynamicItem("sh-coconut", "Oils, Condiments, Spices & Wine", ["creami"], function () {
+        return "Refined coconut oil (" + cs.shopCoconut + ")";
+      }),
+      dynamicItem("sh-whitewine", "Oils, Condiments, Spices & Wine", ["suppli"], function () {
+        return "Dry white wine (½ cup)";
+      }),
+      dynamicItem("sh-drymust", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Dry mustard — Colman's (1 tbsp)";
+      }),
+      dynamicItem("sh-curry", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Curry powder (½ tsp)";
+      }),
+      dynamicItem("sh-grainmust", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Coarse-grain mustard (1 tsp)";
+      }),
+      dynamicItem("sh-capers", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Capers, drained (1 tbsp)";
+      }),
+      dynamicItem("sh-pickle", "Oils, Condiments, Spices & Wine", ["eggs"], function () {
+        return "Dill pickle (2 tbsp finely chopped)";
+      }),
+      dynamicItem("sh-vanilla", "Oils, Condiments, Spices & Wine", ["creami"], function () {
+        return "Pure vanilla extract (" + cs.vanilla + ", optional)";
+      }),
+      dynamicItem("sh-nutmeg", "Oils, Condiments, Spices & Wine", ["meatballs"], function () {
+        return "Whole nutmeg (optional pinch)";
+      }),
+      dynamicItem("sh-salt", "Oils, Condiments, Spices & Wine", ["eggs", "suppli", "meatballs", "pizza", "creami"], function () {
+        var salts = [];
+        if (d.eggs || d.meatballs || d.suppli || d.creami) salts.push("kosher salt");
+        if (d.pizza || d.creami) salts.push("fine sea salt");
+        if (d.suppli || d.pizza) salts.push("flaky sea salt");
+        if (d.suppli || d.meatballs) salts.push("black pepper");
+        return capitalize(salts.join(", "));
+      })
+    ].filter(Boolean);
 
     var catOrder = [
       "Produce",
@@ -203,20 +353,25 @@
     var grouped = {};
     catOrder.forEach(function (c) { grouped[c] = []; });
 
-    items.forEach(function (it) {
-      if (it.when === false) return;
-      var activeDishes = it.dishes.filter(function (d) { return !!state.shopDishes[d]; });
-      if (activeDishes.length === 0) return;
+    rawItems.forEach(function (it) {
       grouped[it.cat].push({
         id: it.id,
         text: it.text,
-        sources: activeDishes.map(function (d) { return DISH_LABELS[d]; })
+        sources: it.active.map(function (k) { return DISH_LABELS[k]; })
       });
     });
 
     return catOrder.map(function (c) {
       return { name: c, items: grouped[c] };
     }).filter(function (g) { return g.items.length > 0; });
+  }
+
+  function capitalize(s) {
+    return s ? s.charAt(0).toUpperCase() + s.slice(1) : "";
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
   /* --------------------------------------------------------------
@@ -272,12 +427,8 @@
     if (el) el.innerHTML = "<strong>" + done + " / " + total + "</strong> items checked";
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-
   /* --------------------------------------------------------------
-   * Apply Interactive Toggles (Cheese, Crostini, Creami, Filters)
+   * Apply Interactive Toggles (Cheese, Creami, Filters)
    * -------------------------------------------------------------- */
   function applyCheese() {
     var isPurist = state.cheese === "purist";
@@ -290,21 +441,6 @@
     if (puristEl) puristEl.classList.toggle("hidden", !isPurist);
     if (blendEl) blendEl.classList.toggle("hidden", isPurist);
     if (badgeEl) badgeEl.textContent = isPurist ? "100% Fior di Latte" : "70/30 Blend";
-  }
-
-  function applyCrostini() {
-    var showV1 = state.crostiniTab === "v1";
-    document.querySelectorAll("[data-crostini-tab]").forEach(function (b) {
-      var active = b.dataset.crostiniTab === state.crostiniTab;
-      b.setAttribute("aria-selected", String(active));
-    });
-    document.querySelectorAll("[data-crostini-shop]").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.crostiniShop === state.crostini));
-    });
-    var p1 = document.getElementById("crostini-v1");
-    var p2 = document.getElementById("crostini-v2");
-    if (p1) p1.classList.toggle("hidden", !showV1);
-    if (p2) p2.classList.toggle("hidden", showV1);
   }
 
   function applyCreami() {
@@ -368,28 +504,6 @@
       state.cheese = b.dataset.cheese;
       save();
       applyCheese();
-      renderShoppingList();
-    });
-  });
-
-  document.querySelectorAll("[data-crostini-tab]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.crostiniTab = b.dataset.crostiniTab;
-      if (state.crostini !== "both") state.crostini = state.crostiniTab;
-      save();
-      applyCrostini();
-      renderShoppingList();
-    });
-  });
-
-  document.querySelectorAll("[data-crostini-shop]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      state.crostini = b.dataset.crostiniShop;
-      if (state.crostini === "v1" || state.crostini === "v2") {
-        state.crostiniTab = state.crostini;
-      }
-      save();
-      applyCrostini();
       renderShoppingList();
     });
   });
@@ -574,7 +688,6 @@
 
   /* Initial Render */
   applyCheese();
-  applyCrostini();
   applyCreami();
   applyShopFilters();
   renderShoppingList();
