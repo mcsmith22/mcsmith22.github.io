@@ -994,14 +994,15 @@ footer {
   #timer-bar,
   .toggle-box .seg,
   .swirl-toggle button,
-  .pill-btn { display: none !important; }
+  .pill-btn,
+  .dinner-picker { display: none !important; }
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
     padding: 0;
     font-size: 10.5pt;
   }
-  .recipe-card, .tl-item, .shop-panel {
+  .recipe-card, .tl-item, .shop-panel, .table-card, .setup-tile {
     box-shadow: none !important;
     border-color: #CCCCCC !important;
     break-inside: avoid;
@@ -1014,4 +1015,201 @@ footer {
   }
   .recipe-card::before { background: #333333 !important; }
   .hidden { display: block !important; }
+}
+
+/* Live Dinner Time Picker */
+.dinner-picker {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .dinner-picker {
+    grid-template-columns: auto 1fr auto;
+    gap: 1rem;
+  }
+}
+
+.dp-input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.time-input {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 0.98rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-input:focus-visible {
+  outline: 2px solid var(--olive);
+  outline-offset: 2px;
+}
+
+.dp-summary {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.dp-summary strong {
+  color: var(--fg);
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Kitchen Setup Tiles */
+.setup-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+
+@media (min-width: 580px) {
+  .setup-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.setup-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+
+.setup-tile .k {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.22rem;
+}
+
+.setup-tile .v {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Timeline Phase Headers & Clock Chips */
+.phase-label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 1.6rem 0 0.75rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.phase-label.fire { color: var(--tomato); }
+.phase-label.dessert { color: var(--amber); }
+
+.phase-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.tl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.clock-live {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.tl-body ul {
+  margin: 0.3rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.tl-body li {
+  margin: 0.22rem 0;
+}
+
+.tl-item .timer-row {
+  margin: 0.65rem 0 0 1.95rem;
+}
+
+/* At-a-Glance Cheat Sheet Table */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-top: 1.5rem;
+}
+
+.table-card table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.89rem;
+}
+
+.table-card th,
+.table-card td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.68rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.table-card th {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.table-card tr:last-child td { border-bottom: 0; }
+
+.table-card td.tcol {
+  white-space: nowrap;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tomato);
+}
+
+.table-card td.tcol small {
+  display: block;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 0.72rem;
 }

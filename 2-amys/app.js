@@ -1,9 +1,10 @@
 (function () {
   "use strict";
 
-  var STORE = "two-amys-v2";
+  var STORE = "two-amys-v3";
   var DEFAULT_STATE = {
     checks: {},
+    target: "19:00",
     cheese: "purist",     // "purist" | "blend"
     creami: "1",          // "1" | "1.5" | "2"
     swirlOpen: false,
@@ -23,6 +24,7 @@
       var parsed = JSON.parse(raw);
       if (parsed && typeof parsed === "object") {
         state.checks = (parsed.checks && typeof parsed.checks === "object") ? parsed.checks : {};
+        state.target = (typeof parsed.target === "string" && /^\d{2}:\d{2}$/.test(parsed.target)) ? parsed.target : "19:00";
         state.cheese = parsed.cheese === "blend" ? "blend" : "purist";
         state.creami = (parsed.creami === "1.5" || parsed.creami === "2") ? parsed.creami : "1";
         state.swirlOpen = !!parsed.swirlOpen;
@@ -36,6 +38,39 @@
       }
     }
   } catch (e) {}
+
+  /* --------------------------------------------------------------
+   * Live Dinner Time Calculator (T-240 .. T+32)
+   * -------------------------------------------------------------- */
+  function formatClock(hhmm, offsetMin) {
+    var parts = (hhmm || "19:00").split(":");
+    var base = Number(parts[0]) * 60 + Number(parts[1]);
+    var total = ((base + offsetMin) % 1440 + 1440) % 1440;
+    var h24 = Math.floor(total / 60);
+    var m = total % 60;
+    var ampm = h24 >= 12 ? "PM" : "AM";
+    var h12 = h24 % 12 || 12;
+    return h12 + ":" + String(m).padStart(2, "0") + " " + ampm;
+  }
+
+  var dinnerInput = document.getElementById("dinner-time");
+  function applyClock() {
+    var t = (dinnerInput && dinnerInput.value) ? dinnerInput.value : state.target;
+    document.querySelectorAll("[data-offset]").forEach(function (el) {
+      el.textContent = formatClock(t, Number(el.dataset.offset));
+    });
+    document.querySelectorAll("[data-clock-inline]").forEach(function (el) {
+      el.textContent = formatClock(t, Number(el.getAttribute("data-clock-inline")));
+    });
+  }
+  if (dinnerInput) {
+    dinnerInput.value = state.target;
+    dinnerInput.addEventListener("input", function () {
+      state.target = dinnerInput.value || "19:00";
+      save();
+      applyClock();
+    });
+  }
 
   function save() {
     try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {}
@@ -687,6 +722,7 @@
   }
 
   /* Initial Render */
+  applyClock();
   applyCheese();
   applyCreami();
   applyShopFilters();
