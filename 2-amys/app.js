@@ -1,10 +1,11 @@
 (function () {
   "use strict";
 
-  var STORE = "two-amys-v3";
+  var STORE = "two-amys-v4";
   var DEFAULT_STATE = {
     checks: {},
     target: "19:00",
+    dough: "rt18",        // "rt18" | "cold"
     cheese: "purist",     // "purist" | "blend"
     creami: "1",          // "1" | "1.5" | "2"
     swirlOpen: false,
@@ -25,6 +26,7 @@
       if (parsed && typeof parsed === "object") {
         state.checks = (parsed.checks && typeof parsed.checks === "object") ? parsed.checks : {};
         state.target = (typeof parsed.target === "string" && /^\d{2}:\d{2}$/.test(parsed.target)) ? parsed.target : "19:00";
+        state.dough = parsed.dough === "cold" ? "cold" : "rt18";
         state.cheese = parsed.cheese === "blend" ? "blend" : "purist";
         state.creami = (parsed.creami === "1.5" || parsed.creami === "2") ? parsed.creami : "1";
         state.swirlOpen = !!parsed.swirlOpen;
@@ -465,9 +467,82 @@
   /* --------------------------------------------------------------
    * Apply Interactive Toggles (Cheese, Creami, Filters)
    * -------------------------------------------------------------- */
+  function applyDough() {
+    var isRt = state.dough === "rt18";
+    document.querySelectorAll("[data-dough]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.dough === state.dough));
+    });
+    var noteRt = document.getElementById("dough-note-rt18");
+    var noteCold = document.getElementById("dough-note-cold");
+    if (noteRt) noteRt.classList.toggle("hidden", !isRt);
+    if (noteCold) noteCold.classList.toggle("hidden", isRt);
+
+    var pullEl = document.getElementById("dp-pull-clock");
+    if (pullEl) pullEl.setAttribute("data-clock-inline", isRt ? "-60" : "-120");
+
+    var phaseLbl = document.getElementById("dough-phase-label");
+    var dTag = document.getElementById("tl-dough-tag");
+    var dTitle = document.getElementById("tl-dough-title");
+    var dBody = document.getElementById("tl-dough-body");
+    var dTimer = document.getElementById("tl-dough-timer");
+    if (phaseLbl) phaseLbl.textContent = isRt ? "Dough Check Now & Make-Ahead Base" : "2–3 Days Ahead · Cold Ferment & Freeze";
+    if (dTag) dTag.textContent = isRt ? "Right Now · Rescue" : "48–72 hrs out";
+    if (dTitle) dTitle.textContent = isRt ? "Re-ball & chill your 18-hour dough" : "Mix, knead & ball the pizza dough";
+    if (dBody) {
+      dBody.innerHTML = isRt
+        ? '<strong>10-sec check:</strong> Keep it if puffy with bubbles, pleasant bready/tangy smell &amp; light bounce. <em>(Only start over if collapsed flat, harshly boozy/vinegary, or soupy with zero strength.)</em> Divide/re-ball tightly into three 265g balls in lightly oiled lidded containers and put in the <strong>coldest spot of the fridge (~36–38°F)</strong> immediately.'
+        : 'Whisk 1.2g yeast into 305g cool water, stir in 360g Tipo 00 + 120g bread flour, and rest <strong>20 min</strong>. Knead in 13g fine sea salt + 12g (1 tbsp) EVOO for 6–8 min until smooth. Rest 1–2 hrs at room temp until slightly puffy, divide into three 265g tight balls in lightly oiled lidded containers, and refrigerate <strong>48–72 hours</strong>.';
+    }
+    if (dTimer) dTimer.classList.toggle("hidden", isRt);
+
+    var t120Title = document.getElementById("tl-t120-title");
+    var t120Dough = document.getElementById("tl-t120-dough");
+    if (t120Title) t120Title.textContent = isRt ? "Crush tomatoes & slice toppings (keep dough chilled)" : "Pull dough, crush tomatoes & slice toppings";
+    if (t120Dough) {
+      t120Dough.innerHTML = isRt
+        ? '<strong>Leave dough in the fridge for now</strong> — this 18h room-temp batch only needs a 45–60 min temper at <strong data-clock-inline="-60"></strong>.'
+        : 'Pull the 3 pizza dough balls from fridge (keep lidded) to relax for <strong>2 full hours</strong>.';
+    }
+
+    var t60Body = document.getElementById("tl-t60-body");
+    if (t60Body) {
+      t60Body.innerHTML = isRt
+        ? '<strong>Pull your 3 dough balls from the fridge now</strong> (keep lidded — 45–60 min temper for this 18h batch). Set pizza stone on the <strong>upper-middle rack</strong> (6–8 in. below broiler) and preheat at max temperature (<strong>500°F–550°F</strong>, Bake or Convection Bake). <em>Sharing one oven?</em> Meatballs bake on the <strong>lower rack</strong> during this preheat so zero heat-soak time is wasted.'
+        : 'Set pizza stone on the <strong>upper-middle rack</strong> (6–8 in. below broiler) and preheat at max temperature (<strong>500°F–550°F</strong>, Bake or Convection Bake). <em>Sharing one oven?</em> Meatballs bake on the <strong>lower rack</strong> during this preheat so zero heat-soak time is wasted.';
+    }
+
+    var tblDoughClock = document.getElementById("tbl-dough-clock");
+    var tblDoughAct = document.getElementById("tbl-dough-act");
+    var tblT120Act = document.getElementById("tbl-t120-act");
+    var tblT60Act = document.getElementById("tbl-t60-act");
+    if (tblDoughClock) tblDoughClock.innerHTML = isRt ? 'Right now<small id="tbl-dough-sub">Dough</small>' : '2–3d ahead<small id="tbl-dough-sub">Prep</small>';
+    if (tblDoughAct) tblDoughAct.textContent = isRt ? "Re-ball tightly & chill 18h room-temp dough (~36–38°F) · Freeze Creami base (24h+)" : "Mix & cold-ferment dough (48–72h) · Make & freeze Creami base (24h+)";
+    if (tblT120Act) tblT120Act.textContent = isRt ? "Hand-crush San Marzanos · Slice pepperoni & mushrooms (keep dough chilled)" : "Pull dough to temper · Hand-crush San Marzanos · Slice pepperoni & mushrooms";
+    if (tblT60Act) tblT60Act.innerHTML = isRt ? "<strong>Pull dough (45–60m temper)</strong> &amp; <strong>preheat Thermador + stone</strong> (500°F–550°F)" : "<strong>Preheat Thermador + stone</strong> (upper-middle rack, 500°F–550°F)";
+
+    var r4Badge = document.getElementById("pizza-dough-badge");
+    var r4Temper = document.getElementById("r4-dough-temper");
+    if (r4Badge) r4Badge.textContent = isRt ? "18h RT → Fridge" : "48–72h Cold Ferment";
+    if (r4Temper) {
+      r4Temper.innerHTML = isRt
+        ? '<span class="step-num">3.</span> <strong>This batch (18h RT → fridge):</strong> Re-ball tightly &amp; chill immediately at ~36–38°F, then pull dough out just <strong>45–60 minutes before stretching</strong> so it doesn\'t over-relax.'
+        : '<span class="step-num">3.</span> Pull dough out <strong>2 hours before stretching</strong> so the gluten relaxes completely.';
+    }
+
+    applyClock();
+  }
+
   function applyCheese() {
     var isPurist = state.cheese === "purist";
-    document.querySelectorAll("[data-cheese]").forEach(function (b) {
+    document.querySelectorAll("[data-dough]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.dough = b.dataset.dough;
+      save();
+      applyDough();
+    });
+  });
+
+  document.querySelectorAll("[data-cheese]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.cheese === state.cheese));
     });
     var puristEl = document.getElementById("cheese-purist");
@@ -534,6 +609,14 @@
   /* --------------------------------------------------------------
    * Wire Toggle Buttons
    * -------------------------------------------------------------- */
+  document.querySelectorAll("[data-dough]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.dough = b.dataset.dough;
+      save();
+      applyDough();
+    });
+  });
+
   document.querySelectorAll("[data-cheese]").forEach(function (b) {
     b.addEventListener("click", function () {
       state.cheese = b.dataset.cheese;
@@ -722,7 +805,7 @@
   }
 
   /* Initial Render */
-  applyClock();
+  applyDough();
   applyCheese();
   applyCreami();
   applyShopFilters();

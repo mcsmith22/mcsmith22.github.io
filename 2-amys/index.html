@@ -63,8 +63,18 @@
           <input class="time-input" type="time" id="dinner-time" value="19:00">
         </div>
         <div class="dp-summary">
-          Drain mozzarella at <strong data-clock-inline="-240">3:00 PM</strong> · Pull dough at <strong data-clock-inline="-120">5:00 PM</strong> · Preheat stone at <strong data-clock-inline="-60">6:00 PM</strong> · Pizza #1 hits table at <strong data-clock-inline="0">7:00 PM</strong>.
+          Drain mozzarella at <strong data-clock-inline="-240">3:00 PM</strong> · Pull dough at <strong id="dp-pull-clock" data-clock-inline="-60">6:00 PM</strong> · Preheat stone at <strong data-clock-inline="-60">6:00 PM</strong> · Pizza #1 hits table at <strong data-clock-inline="0">7:00 PM</strong>.
         </div>
+      </div>
+
+      <div class="toggle-box" style="margin-top:0;margin-bottom:1.15rem">
+        <span class="ctrl-label">Pizza Dough Schedule</span>
+        <div class="seg" role="group" aria-label="Pizza dough fermentation schedule">
+          <button type="button" data-dough="rt18" aria-pressed="true">This Batch · 18h Room-Temp → Fridge</button>
+          <button type="button" data-dough="cold" aria-pressed="false">Standard · 48–72h Cold Ferment</button>
+        </div>
+        <p id="dough-note-rt18"><strong>Adjusted for your 18h room-temp ferment:</strong> Because the dough already fermented overnight at room temp (~1.2g yeast / 2.7% salt), <strong>tightly re-ball and chill it right now</strong> in the coldest fridge spot (~36–38°F). Pull out <strong>45–60 min</strong> before stretching (<strong data-clock-inline="-60">6:00 PM</strong>) — skip the 2-hour temper so it doesn't over-relax.</p>
+        <p id="dough-note-cold" class="hidden"><strong>Standard cold-ferment schedule:</strong> Ball and refrigerate <strong>48–72 hours</strong> before baking. Slowing yeast down in the cold builds deeper flavor, leaves extra sugars for browning at 500–550°F, and relaxes gluten. Pull out <strong>2 full hours</strong> before stretching (<strong data-clock-inline="-120">5:00 PM</strong>).</p>
       </div>
 
       <div class="setup-grid" aria-label="Kitchen layout">
@@ -86,15 +96,15 @@
         </div>
       </div>
 
-      <div class="phase-label">2–3 Days Ahead · Cold Ferment &amp; Freeze</div>
+      <div class="phase-label" id="dough-phase-label">Dough Check Now &amp; Make-Ahead Base</div>
       <div class="tl">
         <div class="tl-item">
           <label class="tl-label"><input type="checkbox" data-k="tl-d3-1"><span class="tl-head">
-            <span class="tl-chips"><span class="tl-tag">48–72 hrs out</span></span>
-            <span class="tl-title">Mix, knead &amp; ball the pizza dough</span>
+            <span class="tl-chips"><span class="tl-tag" id="tl-dough-tag">Right Now · Rescue</span></span>
+            <span class="tl-title" id="tl-dough-title">Re-ball &amp; chill your 18-hour dough</span>
           </span></label>
-          <div class="tl-body">Whisk 1.2g yeast into 305g cool water, stir in 360g Tipo 00 + 120g bread flour, and rest <strong>20 min</strong>. Knead in 13g fine sea salt + 12g (1 tbsp) EVOO for 6–8 min until smooth. Rest 1–2 hrs at room temp until slightly puffy, divide into three 265g tight balls in lightly oiled lidded containers, and refrigerate <strong>48–72 hours</strong>.</div>
-          <div class="timer-row"><button type="button" class="timer-btn olive" data-sec="1200" data-label="Dough autolyse rest">▶ 20m rest</button></div>
+          <div class="tl-body" id="tl-dough-body"><strong>10-sec check:</strong> Keep it if puffy with bubbles, pleasant bready/tangy smell &amp; light bounce. <em>(Only start over if collapsed flat, harshly boozy/vinegary, or soupy with zero strength.)</em> Divide/re-ball tightly into three 265g balls in lightly oiled lidded containers and put in the <strong>coldest spot of the fridge (~36–38°F)</strong> immediately.</div>
+          <div class="timer-row hidden" id="tl-dough-timer"><button type="button" class="timer-btn olive" data-sec="1200" data-label="Dough autolyse rest">▶ 20m rest</button></div>
         </div>
 
         <div class="tl-item dessert">
@@ -140,10 +150,10 @@
         <div class="tl-item">
           <label class="tl-label"><input type="checkbox" data-k="tl-t120"><span class="tl-head">
             <span class="tl-chips"><span class="tl-tag">T-120</span><span class="clock-live" data-offset="-120">5:00 PM</span></span>
-            <span class="tl-title">Pull dough, crush tomatoes &amp; slice toppings</span>
+            <span class="step-title-inline tl-title" id="tl-t120-title">Crush tomatoes &amp; slice toppings (keep dough chilled)</span>
           </span></label>
           <div class="tl-body"><ul>
-            <li>Pull the 3 pizza dough balls from fridge (keep lidded) to relax for 2 full hours.</li>
+            <li id="tl-t120-dough"><strong>Leave dough in the fridge for now</strong> — this 18h room-temp batch only needs a 45–60 min temper at <strong data-clock-inline="-60">6:00 PM</strong>.</li>
             <li>Drain thin packing liquid off the 28 oz San Marzano pizza can (save it for meatballs!); crush whole tomatoes <strong>by hand</strong> (never a blender) + 1–1¼ tsp fine sea salt.</li>
             <li>Slice pepperoni (~⅛ in), thinly slice mushrooms (⅛ in), and grate Grana Padano.</li>
           </ul></div>
@@ -186,7 +196,7 @@
             <span class="tl-chips"><span class="tl-tag">T-60</span><span class="clock-live" data-offset="-60">6:00 PM</span></span>
             <span class="tl-title">Preheat Thermador + pizza stone (45–60 min!)</span>
           </span></label>
-          <div class="tl-body">Set pizza stone on the <strong>upper-middle rack</strong> (6–8 in. below broiler) and preheat at max temperature (<strong>500°F–550°F</strong>, Bake or Convection Bake). <em>Sharing one oven?</em> Meatballs bake on the <strong>lower rack</strong> during this preheat so zero heat-soak time is wasted.</div>
+          <div class="tl-body" id="tl-t60-body"><strong>Pull your 3 dough balls from the fridge now</strong> (keep lidded — 45–60 min temper for this 18h batch). Set pizza stone on the <strong>upper-middle rack</strong> (6–8 in. below broiler) and preheat at max temperature (<strong>500°F–550°F</strong>, Bake or Convection Bake). <em>Sharing one oven?</em> Meatballs bake on the <strong>lower rack</strong> during this preheat so zero heat-soak time is wasted.</div>
         </div>
 
         <div class="tl-item">
@@ -299,14 +309,14 @@
             <tr><th>Clock</th><th>Action</th></tr>
           </thead>
           <tbody>
-            <tr><td class="tcol">2–3d ahead<small>Prep</small></td><td>Mix &amp; cold-ferment dough (48–72h) · Make &amp; freeze Creami base (24h+)</td></tr>
+            <tr><td class="tcol" id="tbl-dough-clock">Right now<small id="tbl-dough-sub">Dough</small></td><td id="tbl-dough-act">Re-ball tightly &amp; chill 18h room-temp dough (~36–38°F) · Freeze Creami base (24h+)</td></tr>
             <tr><td class="tcol">1d ahead<small>Prep</small></td><td>Cook &amp; chill supplì risotto · Make deviled egg filling &amp; chunky green sauce</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-240">3:00 PM</span><small>T-240</small></td><td>Tear &amp; drain fresh mozzarella on triple-layered paper towels</td></tr>
-            <tr><td class="tcol"><span data-clock-inline="-120">5:00 PM</span><small>T-120</small></td><td>Pull dough to temper · Hand-crush San Marzanos · Slice pepperoni &amp; mushrooms</td></tr>
+            <tr><td class="tcol"><span data-clock-inline="-120">5:00 PM</span><small>T-120</small></td><td id="tbl-t120-act">Hand-crush San Marzanos · Slice pepperoni &amp; mushrooms (keep dough chilled)</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-105">5:15 PM</span><small>T-105</small></td><td>Quick-sauté mushrooms (cool completely) · Pipe deviled eggs</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-90">5:30 PM</span><small>T-90</small></td><td>Shape &amp; chill supplì (25m) · Simmer meatball tomato sauce (10m)</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-75">5:45 PM</span><small>T-75</small></td><td>Make panade, gently mix &amp; roll 18–20 small meatballs</td></tr>
-            <tr><td class="tcol"><span data-clock-inline="-60">6:00 PM</span><small>T-60</small></td><td><strong>Preheat Thermador + stone</strong> (upper-middle rack, 500°F–550°F)</td></tr>
+            <tr><td class="tcol"><span data-clock-inline="-60">6:00 PM</span><small>T-60</small></td><td id="tbl-t60-act"><strong>Pull dough (45–60m temper)</strong> &amp; <strong>preheat Thermador + stone</strong> (500°F–550°F)</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-55">6:05 PM</span><small>T-55</small></td><td>Bread supplì · Slowly heat frying oil to 350°F–360°F</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-32">6:28 PM</span><small>T-32</small></td><td>Brown meatballs on lower rack (8–10m)</td></tr>
             <tr><td class="tcol"><span data-clock-inline="-23">6:37 PM</span><small>T-23</small></td><td><strong>Bake meatballs al forno</strong> in sauce + Grana (10–12m)</td></tr>
@@ -536,7 +546,7 @@
         <h2 class="rc-title">2 Amys-Style Pizza: Pepperoni &amp; Mushroom</h2>
         <p class="rc-notes">Calibrated for a preheated pizza stone in a <strong>Thermador oven at 500°F–550°F</strong> (6–9 minute bake, with an optional high-broil finish). Blending 25% bread flour with Tipo 00 plus 1 tbsp olive oil produces crisp golden browning and a tender, blistered Neapolitan-style rim at home-oven temperatures.</p>
 
-        <div class="rc-subsection">Dough (48–72 Hour Cold Ferment)</div>
+        <div class="rc-subsection">Dough <span class="mono" style="font-size:0.75rem;color:var(--muted)" id="pizza-dough-badge">18h RT → Fridge</span></div>
         <div class="rc-cols">
           <div>
             <div class="col-head">Ingredients</div>
@@ -554,10 +564,14 @@
             <ol class="method-list">
               <li><label><input type="checkbox" data-k="r4-s1"><span><span class="step-num">1.</span> Whisk yeast into cool water, mix in flours, rest <strong>20 minutes</strong>, then add salt and oil and knead 6–8 minutes until smooth and taut.</span></label></li>
               <li><label><input type="checkbox" data-k="r4-s2"><span><span class="step-num">2.</span> Rest 1–2 hours at room temp until slightly puffy, divide into three 265g tight balls in lightly oiled lidded containers, and <strong>cold-ferment 48–72 hours</strong> in the fridge.</span></label></li>
-              <li><label><input type="checkbox" data-k="r4-s3"><span><span class="step-num">3.</span> Pull dough out <strong>2 hours before stretching</strong> so the gluten relaxes completely.</span></label></li>
+              <li><label><input type="checkbox" data-k="r4-s3"><span id="r4-dough-temper"><span class="step-num">3.</span> <strong>This batch (18h RT → fridge):</strong> Re-ball tightly &amp; chill immediately at ~36–38°F, then pull dough out just <strong>45–60 minutes before stretching</strong> so it doesn't over-relax.</span></label></li>
             </ol>
             <div class="timer-row"><button type="button" class="timer-btn olive" data-sec="1200" data-label="Dough autolyse rest">▶ 20m rest</button></div>
           </div>
+        </div>
+        <div class="chef-tip olive">
+          <strong class="ct-label">Why Cold Ferment?</strong>
+          Slowing yeast in the cold builds deeper tangy flavor, preserves leftover simple sugars for browning/leopard-spotting at <strong>500°F–550°F</strong>, and relaxes gluten for an airier rim that stretches cleanly.
         </div>
 
         <div class="rc-subsection">Uncooked San Marzano Sauce</div>
